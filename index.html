@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BD Legal AI | Premium Justice Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.0.2/marked.min.js"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;700&display=swap");
+
+      :root {
+        --bd-green: #006a4e;
+        --bd-red: #f42a41;
+        --justice-gold: #d4af37;
+      }
+
+      body {
+        font-family: "Hind Siliguri", sans-serif;
+        background: #f8fafc;
+        background-image: radial-gradient(
+          var(--bd-green) 0.5px,
+          transparent 0.5px
+        );
+        background-size: 30px 30px;
+        background-attachment: fixed;
+      }
+
+      .bd-gradient {
+        background: linear-gradient(135deg, var(--bd-green) 0%, #004432 100%);
+      }
+
+      .message-font {
+        font-family: "Noto Serif Bengali", serif;
+      }
+
+      .legal-card {
+        border-top: 5px solid var(--bd-red);
+        backdrop-filter: blur(10px);
+      }
+
+      .chat-bubble-model {
+        background: white;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+
+      .chat-bubble-user {
+        background: var(--bd-green);
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(0, 106, 78, 0.2);
+      }
+
+      .prose-legal b,
+      .prose-legal strong {
+        color: var(--bd-red);
+        font-weight: 700;
+      }
+      .prose-legal h1,
+      .prose-legal h2 {
+        font-size: 1.1em;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--bd-green);
+      }
+      .prose-legal ul {
+        list-style-type: disc;
+        margin-left: 1.25rem;
+      }
+
+      .typing-dot {
+        width: 6px;
+        height: 6px;
+        margin: 0 2px;
+        background-color: var(--justice-gold);
+        border-radius: 50%;
+        display: inline-block;
+        animation: typing 1s infinite ease-in-out both;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes typing {
+        0%,
+        100% {
+          transform: scale(0.8);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+
+      .shapla-watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.03;
+        pointer-events: none;
+        width: 400px;
+      }
+
+      .suggestion-chip {
+        transition: all 0.2s;
+        cursor: pointer;
+        border: 1px solid #e2e8f0;
+      }
+      .suggestion-chip:hover {
+        border-color: var(--bd-green);
+        background: #f0fdf4;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body class="flex items-center justify-center min-h-screen p-2 md:p-4">
+    <div
+      class="w-full max-w-4xl bg-white/90 rounded-2xl shadow-2xl flex flex-col h-[90vh] md:h-[800px] legal-card relative overflow-hidden"
+    >
+      <svg class="shapla-watermark" viewBox="0 0 100 100" fill="#006a4e">
+        <path
+          d="M50 10 C55 30 75 30 80 50 C75 70 55 70 50 90 C45 70 25 70 20 50 C25 30 45 30 50 10 Z"
+        />
+      </svg>
+
+      <div
+        class="bd-gradient p-4 md:p-6 text-white flex items-center justify-between z-10"
+      >
+        <div class="flex items-center gap-3 md:gap-4">
+          <div
+            class="w-12 h-12 md:w-14 md:h-14 bg-white rounded-full p-2 flex items-center justify-center shadow-lg"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#006a4e"
+              stroke-width="2.5"
+            >
+              <path
+                d="M12 3v17M12 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM19 13c.5 0 1-.5 1-1s-.5-1-1-1H5c-.5 0-1 .5-1 1s.5 1 1 1h14ZM7 21a4 4 0 0 1-4-4l1-1h6l1 1a4 4 0 0 1-4 4ZM17 21a4 4 0 0 1-4-4l1-1h6l1 1a4 4 0 0 1-4 4ZM2 8l10-3 10 3"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-bold leading-tight">
+              Bangladesh Supreme Law AI
+            </h1>
+            <div
+              id="connection-status"
+              class="flex items-center gap-2 text-[10px] md:text-[11px] text-green-100/80 mt-0.5"
+            >
+              <span class="relative flex h-2 w-2">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-2 w-2 bg-green-500"
+                ></span>
+              </span>
+              Verified Legal Server Online
+            </div>
+          </div>
+        </div>
+        <button
+          id="clear-chat"
+          class="p-2 hover:bg-white/10 rounded-full transition-colors text-white/70 hover:text-white"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id="chat-box"
+        class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 z-10 message-font scroll-smooth"
+      ></div>
+
+      <div
+        id="suggestions"
+        class="px-4 md:px-6 pb-2 z-10 flex flex-wrap gap-2 overflow-x-auto no-scrollbar"
+      >
+        <div
+          class="suggestion-chip bg-white px-3 py-1.5 rounded-full text-xs font-medium text-slate-600"
+          onclick="sendSuggestion('Land Law in Bangladesh')"
+        >
+          📜 Land Transfer
+        </div>
+        <div
+          class="suggestion-chip bg-white px-3 py-1.5 rounded-full text-xs font-medium text-slate-600"
+          onclick="sendSuggestion('Muslim Marriage & Divorce Act')"
+        >
+          💍 Family Law
+        </div>
+        <div
+          class="suggestion-chip bg-white px-3 py-1.5 rounded-full text-xs font-medium text-slate-600"
+          onclick="sendSuggestion('Bail process in Bangladesh')"
+        >
+          ⚖️ Bail Rules
+        </div>
+        <div
+          class="suggestion-chip bg-white px-3 py-1.5 rounded-full text-xs font-medium text-slate-600"
+          onclick="sendSuggestion('Cyber Security Act 2023')"
+        >
+          💻 Cyber Law
+        </div>
+      </div>
+
+      <div
+        id="typing-indicator"
+        class="hidden px-6 py-4 bg-white/50 border-t border-gray-100 z-10"
+      >
+        <div class="flex items-center gap-3">
+          <div class="flex">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+          <span class="text-xs font-bold text-[#006a4e] italic animate-pulse"
+            >Researching Law Reports...</span
+          >
+        </div>
+      </div>
+
+      <div class="p-4 md:p-6 bg-white border-t border-gray-100 z-10">
+        <form id="chat-form" class="flex gap-2 relative">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Enter legal query..."
+            class="flex-1 bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3.5 pr-12 focus:border-[#006a4e] focus:bg-white outline-none transition-all text-sm shadow-inner"
+            disabled
+          />
+          <button
+            id="voice-btn"
+            type="button"
+            class="absolute right-[4.5rem] top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-[#f42a41]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </button>
+          <button
+            id="submit-btn"
+            type="submit"
+            class="bg-[#006a4e] hover:bg-[#00523c] text-white w-12 h-12 md:w-auto md:px-6 rounded-xl font-bold text-sm shadow-md flex items-center justify-center disabled:opacity-50"
+            disabled
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="md:mr-2"
+            >
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            <span class="hidden md:inline">Consult</span>
+          </button>
+        </form>
+        <div
+          class="flex justify-between items-center mt-3 text-[10px] text-slate-400 uppercase tracking-widest font-medium"
+        >
+          <span>Citizen Empowerment Through AI</span>
+          <span class="text-[#006a4e]">Supreme Law Production v1.1</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        signInAnonymously,
+        signInWithCustomToken,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        query,
+        onSnapshot,
+        deleteDoc,
+        getDocs,
+        doc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // Environment variable detection for seamless preview and production hosting
+      const firebaseConfig =
+        typeof __firebase_config !== "undefined"
+          ? JSON.parse(__firebase_config)
+          : {
+              apiKey: "YOUR_FIREBASE_API_KEY",
+              authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+              projectId: "YOUR_PROJECT_ID",
+              storageBucket: "YOUR_PROJECT_ID.appspot.com",
+              messagingSenderId: "YOUR_SENDER_ID",
+              appId: "YOUR_APP_ID",
+            };
+
+      const appId =
+        typeof __app_id !== "undefined" ? __app_id : "bd-supreme-law-prod";
+      const geminiApiKey = ""; // Injected by proxy in preview, set manually for Netlify
+
+      const MODEL = "gemini-2.5-flash-preview-09-2025";
+      const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${geminiApiKey}`;
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const chatBox = document.getElementById("chat-box");
+      const chatForm = document.getElementById("chat-form");
+      const userInput = document.getElementById("user-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const voiceBtn = document.getElementById("voice-btn");
+      const typingIndicator = document.getElementById("typing-indicator");
+      const userDisplay = document.getElementById("connection-status");
+      const suggestionsDiv = document.getElementById("suggestions");
+
+      let currentUser = null;
+      let localHistory = [];
+
+      window.sendSuggestion = (text) => {
+        userInput.value = text;
+        chatForm.dispatchEvent(new Event("submit"));
+      };
+
+      const init = async () => {
+        try {
+          // Rule 3: Auth Before Queries
+          if (
+            typeof __initial_auth_token !== "undefined" &&
+            __initial_auth_token
+          ) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              currentUser = user;
+              userDisplay.innerHTML = `<span class="w-2 h-2 bg-green-500 rounded-full inline-block"></span> Access ID: ${user.uid.substring(0, 8)}`;
+              userInput.disabled = false;
+              submitBtn.disabled = false;
+              subscribeToMessages(user.uid);
+            }
+          });
+        } catch (error) {
+          userDisplay.innerText = "Auth Error: Key Mismatch";
+          console.error("Firebase Error:", error.message);
+        }
+      };
+
+      function subscribeToMessages(uid) {
+        if (!uid) return;
+        // Rule 1: Strict Paths
+        const msgCol = collection(
+          db,
+          "artifacts",
+          appId,
+          "public",
+          "data",
+          "messages",
+        );
+
+        onSnapshot(
+          msgCol,
+          (snapshot) => {
+            const messages = snapshot.docs
+              .map((doc) => doc.data())
+              .filter((m) => m.userId === uid); // Simple JS filtering for multi-user safety
+
+            messages.sort(
+              (a, b) =>
+                (a.timestamp?.seconds || 0) - (b.timestamp?.seconds || 0),
+            );
+            localHistory = messages;
+            renderChat(messages);
+            if (messages.length > 0) suggestionsDiv.classList.add("hidden");
+          },
+          (err) => console.error("Firestore Listen Error:", err),
+        );
+      }
+
+      function renderChat(messages) {
+        chatBox.innerHTML = "";
+        if (messages.length === 0) {
+          chatBox.innerHTML = `<div class="flex justify-start"><div class="max-w-[95%] chat-bubble-model p-6 rounded-2xl rounded-tl-none border-l-4 border-[#006a4e]"><h2 class="text-[#006a4e] font-bold mb-2">Assalam-o-Alaikum</h2><p class="text-[15px] text-slate-700 leading-relaxed">I am your AI Counselor for <b>Bangladesh Laws</b>. Ask me about property, family, or criminal law.</p></div></div>`;
+        }
+
+        messages.forEach((msg) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = `flex ${msg.role === "user" ? "justify-end" : "justify-start"}`;
+          const bubble = document.createElement("div");
+          bubble.className =
+            msg.role === "user"
+              ? "max-w-[85%] chat-bubble-user p-4 rounded-2xl rounded-tr-none text-sm"
+              : "max-w-[95%] chat-bubble-model p-5 rounded-2xl rounded-tl-none text-[14.5px] prose-legal text-slate-800";
+
+          bubble.innerHTML =
+            msg.role === "model" ? marked.parse(msg.text) : msg.text;
+          wrapper.appendChild(bubble);
+          chatBox.appendChild(wrapper);
+        });
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      async function callGemini(prompt) {
+        const contents = localHistory
+          .slice(-6)
+          .map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
+        const payload = {
+          systemInstruction: {
+            parts: [
+              {
+                text: "You are the official Bangladesh Supreme Law AI. Quote specific Acts and Sections (Dhara). Use Markdown. Remind user to consult an Advocate for litigation.",
+              },
+            ],
+          },
+          contents: [...contents, { role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 1024 },
+        };
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        return (
+          data.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "Communication error with AI core."
+        );
+      }
+
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text || !currentUser) return;
+        userInput.value = "";
+
+        const msgCol = collection(
+          db,
+          "artifacts",
+          appId,
+          "public",
+          "data",
+          "messages",
+        );
+        typingIndicator.classList.remove("hidden");
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+          const [aiResponse] = await Promise.all([
+            callGemini(text),
+            addDoc(msgCol, {
+              userId: currentUser.uid,
+              role: "user",
+              text: text,
+              timestamp: serverTimestamp(),
+            }),
+          ]);
+          await addDoc(msgCol, {
+            userId: currentUser.uid,
+            role: "model",
+            text: aiResponse,
+            timestamp: serverTimestamp(),
+          });
+        } finally {
+          typingIndicator.classList.add("hidden");
+        }
+      });
+
+      init();
+    </script>
+  </body>
+</html>
